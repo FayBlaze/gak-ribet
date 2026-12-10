@@ -17,7 +17,8 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('photo_path')->nullable();
             $table->unsignedInteger('capacity');
-            $table->jsonb('facilities')->default('[]');
+            // $table->jsonb('facilities')->default('[]');
+            $table->json('facilities')->nullable();
             $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
             $table->softDeletes();

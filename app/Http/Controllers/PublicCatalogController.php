@@ -11,6 +11,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+use Illuminate\Support\Facades\DB;
+
 class PublicCatalogController extends Controller
 {
     public function __construct(
@@ -34,13 +36,37 @@ class PublicCatalogController extends Controller
         return view('public.home', compact('buildings', 'stats'));
     }
 
+    //====UNTUK POSTGRESQL=========
+
+    // public function buildings(Request $request): View
+    // {
+    //     $buildings = Building::active()
+    //         ->withCount('activeRooms')
+    //         ->when($request->filled('search'), function ($q) use ($request) {
+    //             $term = '%'.$request->string('search')->trim().'%';
+    //             $q->where(fn ($sub) => $sub->where('name', 'ilike', $term)->orWhere('location', 'ilike', $term));
+    //         })
+    //         ->when($request->filled('min_capacity'), fn ($q) => $q->where('capacity', '>=', (int) $request->input('min_capacity')))
+    //         ->orderBy('name')
+    //         ->paginate(9)
+    //         ->withQueryString();
+
+    //     return view('public.buildings.index', compact('buildings'));
+    // }
+
+    // ===UNTUK MYSQL=========
     public function buildings(Request $request): View
     {
         $buildings = Building::active()
             ->withCount('activeRooms')
             ->when($request->filled('search'), function ($q) use ($request) {
                 $term = '%'.$request->string('search')->trim().'%';
-                $q->where(fn ($sub) => $sub->where('name', 'ilike', $term)->orWhere('location', 'ilike', $term));
+                $operator = DB::getDriverName() === 'pgsql' ? 'ilike' : 'like';
+
+                $q->where(fn ($sub) => $sub
+                    ->where('name', $operator, $term)
+                    ->orWhere('location', $operator, $term)
+                );
             })
             ->when($request->filled('min_capacity'), fn ($q) => $q->where('capacity', '>=', (int) $request->input('min_capacity')))
             ->orderBy('name')
