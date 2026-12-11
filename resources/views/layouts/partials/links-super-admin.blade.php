@@ -1,6 +1,0 @@
-<a href="{{ route('super-admin.dashboard') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('super-admin.dashboard') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Dashboard</a>
-<a href="{{ route('super-admin.buildings.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('super-admin.buildings.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Kelola Gedung</a>
-<a href="{{ route('manage.rooms.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('manage.rooms.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Kelola Ruang Kelas</a>
-<a href="{{ route('super-admin.applications.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('super-admin.applications.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Verifikasi Organisasi</a>
-<a href="{{ route('super-admin.users.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('super-admin.users.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Pengguna & Admin</a>
-<a href="{{ route('manage.reservations.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('manage.reservations.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Semua Reservasi</a>

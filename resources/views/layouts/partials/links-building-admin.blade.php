@@ -1,3 +1,0 @@
-<a href="{{ route('building-admin.dashboard') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('building-admin.dashboard') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Dashboard</a>
-<a href="{{ route('manage.rooms.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('manage.rooms.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Ruang Kelas Gedung</a>
-<a href="{{ route('manage.reservations.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('manage.reservations.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Persetujuan Reservasi</a>

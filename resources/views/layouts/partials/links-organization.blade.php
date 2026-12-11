@@ -1,5 +1,0 @@
-<a href="{{ route('organization.dashboard') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('organization.dashboard') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Dashboard</a>
-<a href="{{ route('public.buildings.index') }}" class="block px-3 py-2 rounded-lg hover:bg-white/10">Katalog Fasilitas</a>
-<a href="{{ route('organization.reservations.create') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('organization.reservations.create') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Ajukan Reservasi</a>
-<a href="{{ route('organization.reservations.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('organization.reservations.index', 'organization.reservations.show') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Riwayat Reservasi</a>
-<a href="{{ route('organization.profile.edit') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('organization.profile.*') ? 'bg-blue-600 text-white' : 'hover:bg-white/10' }}">Profil Organisasi</a>

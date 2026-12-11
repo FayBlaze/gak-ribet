@@ -7,52 +7,125 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# Gak Ribet
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Database
+```markdown
+# Skema Database Final
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Ringkasan Tabel
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Tabel | Fungsi |
+|---|---|
+| `buildings` | Data gedung |
+| `admins` | Akun admin (super atau biasa) |
+| `users` | Data peminjam (NIM) |
+| `rooms` | Data aula dan kelas |
+| `borrowings` | Header peminjaman |
+| `borrowings_detail` | Detail ruangan per peminjaman |
 
-## Learning Laravel
+## Tabel `buildings`
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Kolom | Tipe | Null | Key | Keterangan |
+|---|---|---|---|---|
+| id | BIGINT UNSIGNED | Tidak | PK | Auto increment |
+| uid | VARCHAR(2) | Tidak | UNIQUE | Kode gedung, contoh "12" |
+| nama | VARCHAR(255) | Tidak | | |
+| created_at | TIMESTAMP | Ya | | |
+| updated_at | TIMESTAMP | Ya | | |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tabel `admins`
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Kolom | Tipe | Null | Key | Keterangan |
+|---|---|---|---|---|
+| id | BIGINT UNSIGNED | Tidak | PK | Auto increment |
+| uid | VARCHAR(18) | Tidak | UNIQUE | NIP |
+| nama | VARCHAR(255) | Tidak | | |
+| peran | ENUM('super', 'biasa') | Tidak | | |
+| buildings_id | BIGINT UNSIGNED | Ya | FK | Wajib untuk admin biasa, NULL untuk super |
+| password | VARCHAR(255) | Tidak | | Hash |
+| remember_token | VARCHAR(100) | Ya | | |
+| created_at | TIMESTAMP | Ya | | |
+| updated_at | TIMESTAMP | Ya | | |
 
-## Agentic Development
+## Tabel `users`
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Kolom | Tipe | Null | Key | Keterangan |
+|---|---|---|---|---|
+| id | BIGINT UNSIGNED | Tidak | PK | Auto increment |
+| uid | VARCHAR(20) | Tidak | UNIQUE | NIM |
+| nama | VARCHAR(255) | Tidak | | |
+| instansi | VARCHAR(255) | Tidak | | Organisasi atau fakultas |
+| created_at | TIMESTAMP | Ya | | |
+| updated_at | TIMESTAMP | Ya | | |
 
-```bash
-composer require laravel/boost --dev
+## Tabel `rooms`
 
-php artisan boost:install
+| Kolom | Tipe | Null | Key | Keterangan |
+|---|---|---|---|---|
+| id | BIGINT UNSIGNED | Tidak | PK | Auto increment |
+| uid | VARCHAR(6) | Tidak | UNIQUE | Kode ruangan, 6 digit |
+| buildings_id | BIGINT UNSIGNED | Tidak | FK | |
+| nama | VARCHAR(255) | Tidak | | |
+| jenis | ENUM('aula', 'kelas') | Tidak | | |
+| kapasitas | INT UNSIGNED | Tidak | | |
+| sound | BOOLEAN | Tidak | | Default false |
+| projector | BOOLEAN | Tidak | | Default false |
+| videotron | BOOLEAN | Tidak | | Default false |
+| perlu_validasi | BOOLEAN | Tidak | | Hanya relevan untuk aula, default false |
+| status | ENUM('tersedia', 'maintenance') | Tidak | | Berlaku untuk aula dan kelas, default 'tersedia' |
+| foto | VARCHAR(255) | Ya | | |
+| created_at | TIMESTAMP | Ya | | |
+| updated_at | TIMESTAMP | Ya | | |
+| deleted_at | TIMESTAMP | Ya | | Soft delete |
+
+## Tabel `borrowings`
+
+| Kolom | Tipe | Null | Key | Keterangan |
+|---|---|---|---|---|
+| id | BIGINT UNSIGNED | Tidak | PK | Auto increment |
+| kode | VARCHAR(20) | Tidak | UNIQUE | Kode peminjaman |
+| jenis | ENUM('aula', 'kelas') | Tidak | | |
+| users_id | BIGINT UNSIGNED | Tidak | FK | |
+| admins_id | BIGINT UNSIGNED | Tidak | FK | |
+| keperluan | VARCHAR(255) | Tidak | | |
+| created_at | TIMESTAMP | Ya | | |
+| updated_at | TIMESTAMP | Ya | | |
+| deleted_at | TIMESTAMP | Ya | | Soft delete |
+
+## Tabel `borrowings_detail`
+
+| Kolom | Tipe | Null | Key | Keterangan |
+|---|---|---|---|---|
+| id | BIGINT UNSIGNED | Tidak | PK | Auto increment |
+| borrowings_id | BIGINT UNSIGNED | Tidak | FK | |
+| rooms_id | BIGINT UNSIGNED | Tidak | FK | |
+| tanggal | DATE | Ya | | Kelas |
+| jam_mulai | TIME | Ya | | Kelas |
+| jam_selesai | TIME | Ya | | Kelas |
+| tanggal_mulai | DATE | Ya | | Aula |
+| tanggal_selesai | DATE | Ya | | Aula |
+| validasi | BOOLEAN | Tidak | | Default false |
+| created_at | TIMESTAMP | Ya | | |
+| updated_at | TIMESTAMP | Ya | | |
+| deleted_at | TIMESTAMP | Ya | | Soft delete |
+
+## Relasi Antar Tabel
+
+```
+buildings ──1:N──> admins
+buildings ──1:N──> rooms
+users ──1:N──> borrowings
+admins ──1:N──> borrowings
+borrowings ──1:N──> borrowings_detail
+rooms ──1:N──> borrowings_detail
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Status Ruangan (Dihitung, Tidak Disimpan)
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Kondisi | Aula | Kelas |
+|---|---|---|
+| `status` = maintenance | Tidak bisa dipesan | Tidak bisa dipesan |
+| Ada detail aktif pada tanggal hari ini | Dipakai | Dihitung per jam |
+| Selain di atas | Tersedia | Tersedia |
+```
