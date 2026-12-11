@@ -10,7 +10,7 @@
 # Gak Ribet
 
 ## Database
-```markdown
+
 # Skema Database Final
 
 ## Ringkasan Tabel
@@ -128,4 +128,3 @@ rooms ──1:N──> borrowings_detail
 | `status` = maintenance | Tidak bisa dipesan | Tidak bisa dipesan |
 | Ada detail aktif pada tanggal hari ini | Dipakai | Dihitung per jam |
 | Selain di atas | Tersedia | Tersedia |
-```
